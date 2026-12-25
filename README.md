@@ -1,118 +1,191 @@
-# Selenium Automation Framework
+# SDET Automation Framework
 
-## Overview
+A Java-based web UI automation testing framework developed using Selenium WebDriver, TestNG and Maven.
 
-This project is a Selenium automation framework developed using Java, Selenium WebDriver, TestNG, and Maven.
+This project demonstrates practical automation testing concepts, including Page Object Model (POM), reusable framework components, data-driven testing, browser management, logging, failure screenshots and parallel test execution.
 
-The framework demonstrates web UI automation, reusable test components, structured test organization, and automated browser interactions. It includes practice pages for testing different browser and web-element behaviors.
+## Technology Stack
 
-## Technologies Used
+| Technology | Version / Purpose |
+|---|---|
+| Java | JDK 25 |
+| Selenium WebDriver | 4.41.0 |
+| TestNG | 7.11.0 |
+| Maven | Build and dependency management |
+| Log4j2 | 2.24.3 – Logging |
+| Jackson Databind | 2.20.1 – JSON test-data reading |
+| Apache POI | 5.4.1 – Excel test-data reading |
 
-* **Java** — Programming language
-* **Selenium WebDriver** — Browser automation
-* **TestNG** — Test execution and test organization
-* **Maven** — Build and dependency management
-* **HTML** — Local test pages used for automation scenarios
-* **Git and GitHub** — Version control and project hosting
+## Framework Features
 
-## Key Features
-
-* Browser automation using Selenium WebDriver
-* Web element interaction and validation
-* Page Object Model (POM) design
-* Reusable page and test components
-* Explicit waits and synchronization
-* Handling JavaScript alerts and prompts
-* Working with frames and nested iframes
-* Handling multiple browser windows and tabs
-* Testing challenging interaction scenarios, including intercepted clicks
-* Maven-based project configuration
-* TestNG-based test organization and execution
+- **Page Object Model (POM):** Reusable `BasePage` and `LoginPage` components.
+- **Centralized Configuration:** Browser and application settings managed through `config.properties` and `ConfigReader`.
+- **Multi-Browser Support:** Chrome, Firefox and Microsoft Edge.
+- **WebDriver Management:** ThreadLocal WebDriver implementation for parallel execution.
+- **Headless Execution:** Option to execute browser tests without displaying the browser window.
+- **Explicit Waits:** Reusable synchronization methods through `WaitUtils`.
+- **Data-Driven Testing:** Login scenarios using JSON and Excel test data.
+- **Password Masking:** Prevents passwords from appearing in clear text in test-data object representations and console output.
+- **Logging:** Log4j2 integration for framework execution logs.
+- **Failure Screenshots:** Automatic screenshot capture when a test fails.
+- **Test Reporting:** TestNG HTML/XML reports integrated with Maven Surefire.
+- **Parallel Execution:** Parallel browser tests using TestNG.
 
 ## Project Structure
 
 ```text
-Selenium-Automation-Framework/
-├── src/
-│   ├── main/
-│   └── test/
-├── test-pages/
+SDET-Automation-Framework/
+│
+├── config.properties
 ├── pom.xml
 ├── testng.xml
+├── README.md
 ├── .gitignore
-├── base-test-demo
-├── child.html
-├── click_intercepted.html
-├── inner.html
-├── multiple_windows.html
-├── nested_iframe.html
-├── outer.html
-└── prompt_alert.html
+│
+└── src/
+    ├── main/
+    │   ├── java/com/sdet/
+    │   │   ├── config/
+    │   │   │   └── ConfigReader.java
+    │   │   ├── factory/
+    │   │   │   └── DriverFactory.java
+    │   │   ├── pages/
+    │   │   │   ├── BasePage.java
+    │   │   │   └── LoginPage.java
+    │   │   └── utils/
+    │   │       ├── ScreenshotUtil.java
+    │   │       └── WaitUtils.java
+    │   │
+    │   └── resources/
+    │       └── log4j2.xml
+    │
+    └── test/
+        ├── java/
+        │   ├── base/
+        │   │   └── BaseTest.java
+        │   └── com/sdet/
+        │       ├── tests/
+        │       └── utils/
+        │           └── ExcelDataReader.java
+        │
+        └── resources/
+            ├── loginTestData.json
+            └── LoginTestData.xlsx
 ```
-
-*Note: The structure above illustrates the main files visible in the repository. Your actual package names and source folders may differ.*
 
 ## Prerequisites
 
-Before running the project, install:
+Before running the framework, ensure that you have:
 
-1. Java Development Kit (JDK)
-2. IntelliJ IDEA or another Java IDE
-3. Git
-4. Maven, if you are not using the Maven wrapper or your IDE's Maven integration
+- JDK 25 installed and configured.
+- Maven 3.9 or later installed.
+- IntelliJ IDEA or another Java IDE.
+- Google Chrome, Mozilla Firefox or Microsoft Edge installed.
+- Internet access for Maven dependency resolution and the sample web applications.
 
-Make sure Java is configured correctly on your system.
+Selenium Manager is used to manage browser drivers automatically. A separate WebDriver executable path is not configured in this project.
 
-## Setup Instructions
+## Configuration
 
-### 1. Clone the Repository
+Open `config.properties` in the project root directory.
 
-```bash
-git clone https://github.com/vishnusaichellam/VSC.git
+Example configuration:
+
+```properties
+browser=chrome
+url=https://practicetestautomation.com/practice-test-login/
+headless=false
 ```
 
-### 2. Open the Project
+Supported browser values:
 
-Open the cloned project folder in IntelliJ IDEA.
+- `chrome`
+- `firefox`
+- `edge`
 
-### 3. Load Maven Dependencies
+Set `headless=true` to execute the selected browser without opening a visible browser window.
 
-Open the `pom.xml` file and reload the Maven project so that the required dependencies are downloaded.
+## Running the Test Suite
 
-### 4. Run the Tests
+Open a terminal in the project root directory, where `pom.xml` is located.
 
-Use the TestNG configuration in IntelliJ IDEA or run the test suite through Maven:
+Run the complete test suite:
+
+```bash
+mvn clean test
+```
+
+To execute tests without cleaning previous build output:
 
 ```bash
 mvn test
 ```
 
-The exact execution command may depend on your Maven and TestNG configuration.
+The Maven Surefire plugin uses `testng.xml` to execute the configured TestNG suite.
 
-## Skills Demonstrated
+The suite contains:
 
-This project demonstrates practical skills in:
+1. Framework validation tests covering logging, Excel, JSON, data providers and login scenarios.
+2. Parallel browser tests configured to execute methods using three threads.
 
-* Java programming
-* Selenium WebDriver automation
-* TestNG test execution
-* Maven project configuration
-* Page Object Model principles
-* Browser synchronization and waits
-* Handling alerts, frames, and multiple windows
-* Web UI automation testing
-* Git and GitHub version control
+## Test Execution Results
 
-## Future Improvements
+The latest verified execution produced the following results:
 
-Potential improvements include:
+| Test Result | Count |
+|---|---:|
+| Total Tests | 30 |
+| Passed | 30 |
+| Failed | 0 |
+| Skipped | 0 |
 
-* Adding screenshots for failed tests
-* Integrating automated test execution with Jenkins
-* Adding structured logging and reporting
-* Integrating the framework into a CI/CD pipeline
-* Expanding test coverage for additional web application scenarios
+**Build Status: BUILD SUCCESS**
+
+## Reports, Logs and Screenshots
+
+After test execution, the generated reports are available under:
+
+```text
+target/surefire-reports/
+```
+
+This directory contains TestNG HTML/XML reports and Maven Surefire test reports.
+
+Other generated runtime files include:
+
+- **Logs:** Saved under the configured `logs/` directory.
+- **Failure Screenshots:** Saved under the `screenshots/` directory when tests fail.
+
+Generated runtime folders are excluded from Git through `.gitignore`.
+
+## Test Data Management
+
+The framework supports data-driven testing using JSON and Excel files.
+
+**JSON test data:**
+
+```text
+src/test/resources/loginTestData.json
+```
+
+**Excel test data:**
+
+```text
+src/test/resources/LoginTestData.xlsx
+```
+
+`JsonDataReader` and `ExcelDataReader` handle test-data reading for the TestNG data providers.
+
+Password values are masked in the test-data object representations and console output.
+
+## Project Scope
+
+This is a learning and portfolio project demonstrating practical automation testing concepts suitable for junior Automation Tester and junior SDET roles.
+
+The sample tests target publicly accessible practice websites. Test results may vary depending on external website availability, browser updates and environmental conditions.
 
 ## Author
 
-**GitHub:** [vishnusaichellam](https://github.com/vishnusaichellam)
+**Vishnu Sai Chelam**
+
+GitHub: https://github.com/vishnusaichellam
